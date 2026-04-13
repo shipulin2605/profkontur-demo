@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-950: #17323d;
+    --brand-900: #1d4350;
+    --brand-700: #2b6476;
+    --brand-500: #4a9fb1;
+    --accent-500: #f08c52;
+    --accent-100: #fff1e8;
+    --surface: rgba(255, 255, 255, 0.88);
+    --surface-strong: rgba(255, 255, 255, 0.96);
+    --stroke: rgba(31, 66, 78, 0.12);
+    --shadow: 0 24px 60px rgba(16, 40, 52, 0.12);
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Avenir Next', 'Segoe UI', 'Trebuchet MS', sans-serif;
+    background:
+      radial-gradient(circle at top left, rgba(74, 159, 177, 0.18), transparent 28%),
+      radial-gradient(circle at top right, rgba(240, 140, 82, 0.16), transparent 22%),
+      linear-gradient(180deg, #f5fafb 0%, #f8fbfc 30%, #eef4f7 100%);
+    color: var(--brand-950);
+  }
+
+  img {
+    display: block;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+    box-shadow: 0 10px 22px rgba(22, 52, 66, 0.08);
+  }
+  .btn-primary {
+    @apply btn text-white;
+    background: linear-gradient(135deg, var(--brand-700), var(--brand-500));
+  }
+  .btn-secondary {
+    @apply btn border;
+    background: var(--surface-strong);
+    border-color: var(--stroke);
+    color: var(--brand-900);
+  }
+  .btn-danger {
+    @apply btn text-white;
+    background: linear-gradient(135deg, #c75d56, #b03f55);
+  }
+  .btn-sm {
+    @apply rounded-xl px-3 py-2 text-xs;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+  .input,
+  .select,
+  .textarea {
+    @apply w-full rounded-2xl border px-4 py-3 text-sm transition focus:outline-none;
+    background: rgba(255, 255, 255, 0.94);
+    border-color: rgba(29, 67, 80, 0.16);
+    color: var(--brand-950);
+  }
+  .input:focus,
+  .select:focus,
+  .textarea:focus {
+    border-color: rgba(74, 159, 177, 0.5);
+    box-shadow: 0 0 0 4px rgba(74, 159, 177, 0.12);
+  }
+  .card {
+    @apply rounded-[28px] border p-5;
+    background: var(--surface);
+    border-color: var(--stroke);
+    box-shadow: var(--shadow);
+  }
+  .soft-card {
+    @apply rounded-[24px] border p-4;
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(31, 66, 78, 0.1);
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+  .pill {
+    @apply inline-flex items-center rounded-full border px-3 py-1.5 text-xs font-semibold transition;
+    border-color: rgba(29, 67, 80, 0.12);
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--brand-900);
+  }
+  .pill-active {
+    background: rgba(74, 159, 177, 0.12);
+    border-color: rgba(74, 159, 177, 0.3);
+    color: var(--brand-900);
+  }
+  .label {
+    @apply mb-2 block text-sm font-semibold;
+    color: var(--brand-900);
+  }
+  .helper-text {
+    @apply mt-2 text-xs;
+    color: rgba(29, 67, 80, 0.7);
+  }
+  .brand-wordmark {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--brand-950);
+  }
+  .avatar-shell {
+    @apply overflow-hidden rounded-[28px] border;
+    border-color: rgba(29, 67, 80, 0.12);
+    box-shadow: 0 10px 24px rgba(23, 50, 61, 0.12);
+    background: #fff;
+  }
+  .avatar-fallback {
+    @apply flex items-center justify-center font-bold;
+    background: linear-gradient(135deg, rgba(42, 92, 109, 0.94), rgba(74, 159, 177, 0.92));
+    color: white;
+  }
+  .page-hero {
+    @apply card overflow-hidden;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(240, 140, 82, 0.12), transparent 26%),
+      radial-gradient(circle at 0% 0%, rgba(74, 159, 177, 0.16), transparent 30%),
+      rgba(255, 255, 255, 0.92);
+  }
+  .metric-tile {
+    @apply soft-card;
+  }
+  .metric-value {
+    @apply text-3xl font-bold;
+    color: var(--brand-950);
+  }
+  .metric-label {
+    @apply mt-2 text-sm;
+    color: rgba(29, 67, 80, 0.72);
+  }
+  .toggle-row {
+    @apply flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-medium;
+    border-color: rgba(29, 67, 80, 0.12);
+    background: rgba(255, 255, 255, 0.86);
+  }
+  .checkbox {
+    @apply h-4 w-4 rounded border;
+    accent-color: var(--brand-500);
+  }
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}

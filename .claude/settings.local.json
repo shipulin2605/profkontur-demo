@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(export PATH=\"$PATH:/opt/homebrew/bin:/usr/local/bin\")",
+      "Read(//Users/alexander/**)",
+      "Bash(npm run:*)"
+    ]
+  }
+}
